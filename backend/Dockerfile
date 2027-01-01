@@ -16,8 +16,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy semua source code
 COPY . .
 
-# Cloud Run pakai port 8080
+# Default port 8080 (Railway menyediakan env PORT saat runtime)
 ENV PORT=8080
 
-# Run FastAPI (pakai python -m biar stabil)
-CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+# Run FastAPI (bind ke 0.0.0.0 dan baca PORT dengan fallback 8080)
+CMD ["sh", "-c", "python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
