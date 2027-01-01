@@ -7,7 +7,7 @@ import app.services.loadModel as model_loader
 
 
 # Function untuk memproses gambar sebelum prediksi
-def preprocess_image(image_bytes):
+def preprocess_image(image_bytes: bytes) -> np.ndarray:
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     img = img.resize(IMAGE_SIZE)
 
@@ -20,15 +20,17 @@ def preprocess_image(image_bytes):
 
     return img
 
-# Function untuk melakukan prediksi pada gambar yang diunggah
-def predict_image(image_bytes):
-    img_array = preprocess_image(image_bytes)
 
-    pred = model_loader.session.run(
+# Function untuk melakukan prediksi pada gambar yang diunggah
+def predict_image(image_bytes: bytes) -> dict[str, str | float]:
+    img_array = preprocess_image(image_bytes)
+    session, input_name, _ = model_loader.load_model()
+
+    pred = session.run(
         None,
-        {model_loader.input_name: img_array}
+        {input_name: img_array}
     )[0]
-    
+
     idx = int(np.argmax(pred))
     confidence = float(np.max(pred) * 100)
 

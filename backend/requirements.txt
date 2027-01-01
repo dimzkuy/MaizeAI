@@ -2,7 +2,6 @@ fastapi
 uvicorn[standard]
 onnxruntime
 python-dotenv
-google-cloud-storage
 numpy
 pillow
 python-multipart
